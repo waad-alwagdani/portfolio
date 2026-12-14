@@ -369,7 +369,8 @@ document.querySelectorAll('.roles span').forEach((el,i)=>{el.style.cursor='point
 
   function focusFrameEdge(last = false) {
     const focusable = getFrameFocusable();
-    (last ? focusable[focusable.length - 1] : focusable[0] || frame).focus();
+    const target = last ? focusable[focusable.length - 1] : focusable[0];
+    (target || frame).focus();
   }
 
   function setBackgroundInert(inert) {
